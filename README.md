@@ -7,7 +7,7 @@
 ```
 fragsearch/
   parser/    # сбор постов из паблика(ов) VK через VK API
-  indexer/   # чанкинг (опц.) + загрузка документов в OpenSearch
+  indexer/   # чанкинг (опц.) + загрузка документов в OpenSearch и Postgres
   api/       # FastAPI: /search, /ask
   docs/      # ER-диаграмма, отчёт по практике
   scripts/   # запуск, наполнение БД
@@ -21,19 +21,22 @@ docker compose up -d --build
 ```
 
 Поднимает:
-- `opensearch` — БД/индекс, порт `9200`
+- `opensearch` — полнотекстовый индекс, порт `9200`
 - `opensearch-dashboards` — UI для OpenSearch, порт `5601`
+- `postgres` — структурированные метаданные (паблики/посты/вложения), порт `5432`, схема из `scripts/schema.sql` накатывается автоматически при первом старте
 - `api` — FastAPI-сервис, порт `8000`
 
 Проверка: `curl http://localhost:8000/health`
 
 ## Индексатор
 
-Загружает `data/raw/*.jsonl` (см. раздел «Парсер VK») в индекс OpenSearch с BM25 и русским анализатором для поля `text`.
+Загружает `data/raw/*.jsonl` (см. раздел «Парсер VK») в двух направлениях:
+- **OpenSearch** — полный текст поста, индекс с BM25 и русским анализатором для поля `text`
+- **Postgres** — метаданные (`publics` → `posts` → `post_attachments`, связи по FK), для JOIN/GROUP BY запросов, см. `scripts/example_queries.sql`
 
 ```
 pip install -r indexer/requirements.txt
 python -m indexer.main --recreate
 ```
 
-`--recreate` — пересоздать индекс перед загрузкой (иначе документы добавляются/обновляются по `post_id`).
+`--recreate` — пересоздать индекс OpenSearch перед загрузкой (в Postgres данные всегда добавляются/обновляются по `post_id`, без пересоздания таблиц).
