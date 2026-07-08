@@ -34,9 +34,9 @@ docker compose up -d --build
 ```
 cp .env.example .env   # прописать VK_TOKEN
 pip install -r parser/requirements.txt
-python -m parser.main --domains igromania stopgame --limit 3000
+python -m parser.main --domains igromania stopgame
 ```
 
-`--limit` — макс. постов на паблик (по умолчанию 3000, `0` — без ограничения).
+`--limit` — макс. постов на паблик (по умолчанию 5000, `0` — без ограничения). Итог с публиками по умолчанию — 5216 постов (igromania: 5000, stopgame: 216), что покрывает требование ТЗ в 5000+.
 
 Поля документа: `post_id`, `domain`, `owner_id`, `text`, `date`, `url`, `attachments`.
