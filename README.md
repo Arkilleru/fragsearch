@@ -26,3 +26,17 @@ docker compose up -d --build
 - `api` — FastAPI-сервис, порт `8000`
 
 Проверка: `curl http://localhost:8000/health`
+
+## Парсер VK
+
+Собирает посты паблика(ов) через `wall.get` и сохраняет их в `data/raw/<domain>.jsonl`.
+
+```
+cp .env.example .env   # прописать VK_TOKEN
+pip install -r parser/requirements.txt
+python -m parser.main --domains igromania stopgame --limit 3000
+```
+
+`--limit` — макс. постов на паблик (по умолчанию 3000, `0` — без ограничения).
+
+Поля документа: `post_id`, `domain`, `owner_id`, `text`, `date`, `url`, `attachments`.
