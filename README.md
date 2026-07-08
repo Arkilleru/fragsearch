@@ -26,3 +26,14 @@ docker compose up -d --build
 - `api` — FastAPI-сервис, порт `8000`
 
 Проверка: `curl http://localhost:8000/health`
+
+## Индексатор
+
+Загружает `data/raw/*.jsonl` (см. раздел «Парсер VK») в индекс OpenSearch с BM25 и русским анализатором для поля `text`.
+
+```
+pip install -r indexer/requirements.txt
+python -m indexer.main --recreate
+```
+
+`--recreate` — пересоздать индекс перед загрузкой (иначе документы добавляются/обновляются по `post_id`).
