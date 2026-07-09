@@ -1,6 +1,8 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Query
 
 from app.opensearch_client import get_client
+from app.schemas import SearchResponse
+from app.search import search_posts
 
 app = FastAPI(title="FragSearch API")
 
@@ -12,9 +14,10 @@ def health():
     return {"status": "ok", "opensearch": cluster_health["status"]}
 
 
-@app.get("/search")
-def search(query: str):
-    raise NotImplementedError("будет реализовано в feature/search-api")
+@app.get("/search", response_model=SearchResponse)
+def search(query: str, top_n: int = Query(10, ge=1, le=50)):
+    client = get_client()
+    return search_posts(client, query, top_n)
 
 
 @app.get("/ask")
