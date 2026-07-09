@@ -40,3 +40,13 @@ python -m indexer.main --recreate
 ```
 
 `--recreate` — пересоздать индекс OpenSearch перед загрузкой (в Postgres данные всегда добавляются/обновляются по `post_id`, без пересоздания таблиц).
+
+## API
+
+`GET /search?query=...&top_n=10` — полнотекстовый поиск постов по BM25 (OpenSearch). `top_n` — от 1 до 50, по умолчанию 10.
+
+```
+curl "http://localhost:8000/search?query=новая игра&top_n=5"
+```
+
+Ответ: `{"query": "...", "total": <всего найдено>, "results": [{"post_id", "score", "text", "url", "date", "domain"}, ...]}`.
