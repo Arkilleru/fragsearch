@@ -14,3 +14,9 @@ class SearchResponse(BaseModel):
     query: str
     total: int
     results: list[SearchResult]
+
+
+class AskResponse(BaseModel):
+    query: str
+    answer: str
+    sources: list[str]

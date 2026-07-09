@@ -50,3 +50,13 @@ curl "http://localhost:8000/search?query=новая игра&top_n=5"
 ```
 
 Ответ: `{"query": "...", "total": <всего найдено>, "results": [{"post_id", "score", "text", "url", "date", "domain"}, ...]}`.
+
+`GET /ask?query=...&top_n=5` — RAG: ищет топ-N постов (`top_n` 3-5), отдаёт LLM-суммаризацию по ним через Gemini API (`gemini-3.5-flash`). Промпт запрещает модели отвечать за пределами предоставленных документов.
+
+Нужен бесплатный ключ [Google AI Studio](https://aistudio.google.com/apikey) в `.env` как `GEMINI_API_KEY`. Без ключа `/search` работает, `/ask` — нет.
+
+```
+curl "http://localhost:8000/ask?query=новая игра"
+```
+
+Ответ: `{"query": "...", "answer": "...", "sources": ["url1", "url2", ...]}`.
