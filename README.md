@@ -63,4 +63,8 @@ curl "http://localhost:8000/ask?query=новая игра"
 
 ## Документация
 
-ER-диаграмма БД (Postgres, метаданные): [docs/er-diagram.md](docs/er-diagram.md) (Mermaid, рендерится в GitHub), [docs/er-diagram.svg](docs/er-diagram.svg) (для отчёта/презентации).
+ER-диаграмма БД (Postgres, метаданные): [docs/er-diagram.md](docs/er-diagram.md) (Mermaid, рендерится в GitHub)
+
+Отчёт по практике: [docs/report.pdf](docs/report.pdf).
+
+Презентация для защиты: [docs/presentation.pdf](docs/presentation.pdf).
