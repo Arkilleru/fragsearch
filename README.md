@@ -68,3 +68,12 @@ ER-диаграмма БД (Postgres, метаданные): [docs/er-diagram.md
 Отчёт по практике: [docs/report.pdf](docs/report.pdf).
 
 Презентация для защиты: [docs/presentation.pdf](docs/presentation.pdf).
+
+## Запись сценариев
+
+Видео работы всех сценариев:
+
+- [docs/поднятие_контейнера.mov](<docs/поднятие_контейнера.mov>) — полный цикл: `docker compose up` → парсинг
+- [docs/search.mov](docs/search.mov) — `/search`: релевантная выдача, невалидный `top_n`, пустой результат
+- [docs/ask.mov](docs/ask.mov) — `/ask`: суммаризация со ссылками, пустая выдача, документы не по теме
+- [docs/sql.mov](docs/sql.mov) — SQL-запросы (`scripts/example_queries.sql`): JOIN/GROUP BY, подзапрос, JOIN трёх таблиц
