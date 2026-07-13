@@ -7,7 +7,7 @@
 ```
 fragsearch/
   parser/    # сбор постов из паблика(ов) VK через VK API
-  indexer/   # чанкинг (опц.) + загрузка документов в OpenSearch и Postgres
+  indexer/   # загрузка документов в OpenSearch и Postgres
   api/       # FastAPI: /search, /ask
   docs/      # ER-диаграмма, отчёт по практике
   scripts/   # запуск, наполнение БД
