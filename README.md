@@ -46,8 +46,10 @@ python -m indexer.main --recreate
 `GET /search?query=...&top_n=10` — полнотекстовый поиск постов по BM25 (OpenSearch). `top_n` — от 1 до 50, по умолчанию 10.
 
 ```
-curl "http://localhost:8000/search?query=новая игра&top_n=5"
+curl -sG "http://localhost:8000/search" --data-urlencode "query=новая игра" --data-urlencode "top_n=5" | python3 -m json.tool --no-ensure-ascii
 ```
+
+(`-G --data-urlencode` — на некоторых версиях curl сырая кириллица прямо в URL даёт `curl: (3) URL rejected: Malformed input to a URL function`; так curl кодирует параметры сам. `--no-ensure-ascii` в `json.tool` — чтобы кириллица в ответе не превращалась в `\uXXXX`.)
 
 Ответ: `{"query": "...", "total": <всего найдено>, "results": [{"post_id", "score", "text", "url", "date", "domain"}, ...]}`.
 
@@ -56,7 +58,7 @@ curl "http://localhost:8000/search?query=новая игра&top_n=5"
 Нужен бесплатный ключ [Google AI Studio](https://aistudio.google.com/apikey) в `.env` как `GEMINI_API_KEY`. Без ключа `/search` работает, `/ask` — нет.
 
 ```
-curl "http://localhost:8000/ask?query=новая игра"
+curl -sG "http://localhost:8000/ask" --data-urlencode "query=новая игра" | python3 -m json.tool --no-ensure-ascii
 ```
 
 Ответ: `{"query": "...", "answer": "...", "sources": ["url1", "url2", ...]}`.
