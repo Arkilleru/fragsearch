@@ -45,7 +45,7 @@ def parse_domain(domain: str, output_dir: Path, limit: int | None) -> int:
 
 def main():
     arg_parser = argparse.ArgumentParser(description="Парсинг постов из паблика(ов) VK через wall.get")
-    arg_parser.add_argument("--domains", nargs="+", required=True, help="Домены пабликов VK, напр. igromania stopgame")
+    arg_parser.add_argument("--domains", nargs="+", required=True, help="Домены пабликов VK, напр. igromania stopgameru")
     arg_parser.add_argument("--output", default="data/raw", help="Папка для сохранения .jsonl файлов")
     arg_parser.add_argument("--limit", type=int, default=5000, help="Макс. постов на паблик (0 = без лимита)")
     args = arg_parser.parse_args()
